@@ -11,6 +11,8 @@
 #  updated_at :datetime         not null
 #
 class Product < ApplicationRecord
+    has_many :shopping_cart_products
+
     before_save :validate_product
     after_save :send_notification
     after_save :push_notification, if: :discount?
